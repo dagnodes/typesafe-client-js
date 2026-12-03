@@ -1,6 +1,6 @@
 {
   "name": "@dagnodes/typesafe-client",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "description": "Minimal, unofficial TypeScript client for the TypeSafe System One API, compiled to plain ESM with no runtime dependency.",
   "license": "MIT",
