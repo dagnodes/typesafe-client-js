@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ondřej Nedomlel <tools@dagnode.com>
+// SPDX-FileCopyrightText: 2026 Ondřej Nedomlel <tools@dagnodes.org>
 // SPDX-License-Identifier: MIT
 // src/transport.mts
 // The one request the decide command makes: POST <base>/v1/systemone with a bearer token, at most one retry, under a
@@ -23,8 +23,8 @@ import { isModelName, isNonNegativeInteger, isProbability, isRecord } from "./va
 import type { AnswerKind, ChoiceOptions, ChunkRequest } from "./templates.mjs";
 // Types only, erased on emit, so the shipped JavaScript does not import the SDK. The provider publishes its wire
 // contract as TypeScript declarations, and binding to them turns a change in it into a compile error on the next
-// build instead of a refusal in production. `package.json` tracks the SDK at ^0.6.0 for exactly that.
-import type { NoulResponse, ChoiceResponse, SystemOneRequestPayload, SystemOneResult, Usage } from "@typesafe-ai/sdk";
+// build instead of a refusal in production. `package.json` tracks the SDK at ^0.7.0 for exactly that.
+import type { NoulResponse, ChoiceResponse, SystemOneRequest, SystemOneResult, Usage } from "@typesafe-ai/sdk";
 
 const REQUEST_PATH = "/v1/systemone";
 /** A result for one chunk is a few KB; a body past this is refused unread. */
@@ -74,8 +74,13 @@ type DriftCheck = [
     Exact<Usage["input_tokens"], number>,
     Exact<Usage["output_tokens"], number>,
     Exact<SystemOneResult<never>["model"], string>,
-    Exact<SystemOneRequestPayload["model"], string>,
+    Exact<NonNullable<SystemOneRequest["model"]>, string>,
 ];
+/**
+ * The request body as this client sends it. The provider's declaration makes `model` optional, for a caller that
+ * inherits a default; every request here names the model the configuration pins.
+ */
+type RequestPayload = SystemOneRequest & { readonly model: string };
 /** Referenced so the assertion is checked rather than merely declared. */
 export type TransportDriftCheck = DriftCheck;
 
@@ -270,7 +275,7 @@ export async function send(
     request: ChunkRequest,
     { expectedIds, kind, options: choiceOptions, signal, timeoutMs, maxRetries }: SendOptions,
 ): Promise<SendOutcome> {
-    const payload: SystemOneRequestPayload = { ...request, model: transport.model };
+    const payload: RequestPayload = { ...request, model: transport.model };
     const requestBody = JSON.stringify(payload);
     let attempt = 0;
     for (;;) {
