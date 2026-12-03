@@ -1,12 +1,12 @@
 {
-  "name": "@dagnode/typesafe-client",
+  "name": "@dagnodes/typesafe-client",
   "version": "0.1.2",
   "private": true,
   "description": "Minimal, unofficial TypeScript client for the TypeSafe System One API, compiled to plain ESM with no runtime dependency.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dag-node/typesafe-client-js.git"
+    "url": "git+https://github.com/dagnodes/typesafe-client-js.git"
   },
   "type": "module",
   "engines": {

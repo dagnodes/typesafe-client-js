@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ondřej Nedomlel <tools@dagnode.com>
+// SPDX-FileCopyrightText: 2026 Ondřej Nedomlel <tools@dagnodes.org>
 // SPDX-License-Identifier: MIT
 // src/help.mts
 // The command's help text, kept apart from the command so the words an operator reads are edited without touching

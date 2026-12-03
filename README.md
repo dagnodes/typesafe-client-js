@@ -1,6 +1,6 @@
 # typesafe-client-js
 
-[![CI](https://github.com/dag-node/typesafe-client-js/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dag-node/typesafe-client-js/actions/workflows/ci.yml)
+[![CI](https://github.com/dagnodes/typesafe-client-js/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dagnodes/typesafe-client-js/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 ![Runtime dependencies: none](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
@@ -180,19 +180,23 @@ and `npm run build` reproduces it from the tag for anyone checking. The
 project does not publish to a package registry yet.
 
 ```bash
-curl -fsSO https://rpm.dagnode.com/RPM-GPG-KEY-dag-node
-gpg --import RPM-GPG-KEY-dag-node
-sha256sum -c typesafe-client-js-dist-v0.1.0.tar.gz.sha256
-gpg --verify typesafe-client-js-dist-v0.1.0.tar.gz.asc typesafe-client-js-dist-v0.1.0.tar.gz
+curl -fsSO https://pkgs.dagnodes.org/RPM-GPG-KEY-dagnodes-org
+gpg --import RPM-GPG-KEY-dagnodes-org
+sha256sum -c typesafe-client-js-dist-v0.2.0.tar.gz.sha256
+gpg --verify typesafe-client-js-dist-v0.2.0.tar.gz.asc typesafe-client-js-dist-v0.2.0.tar.gz
 ```
 
-The key is published on `dagnode.com` rather than attached to the release,
+The key is published on `dagnodes.org` rather than attached to the release,
 so it does not travel with what it signs. Check the imported key against
 this fingerprint:
 
 ```text
-67F4 2DC1 8BF7 64B4 2D82  F142 56D2 F802 CF98 32E4
+DA96 EBDF 01A6 A635 B1B4  C28E 4979 D561 3406 1DC2
 ```
+
+Releases up to `v0.1.2` carry a signature from the previous key,
+`67F4 2DC1 8BF7 64B4 2D82  F142 56D2 F802 CF98 32E4`, published
+at `https://rpm.dagnode.com/RPM-GPG-KEY-dag-node`.
 
 `node dist/decide.mjs --version` prints the release a vendored copy came
 from, for a host where the tarball and its tag are no longer at hand.

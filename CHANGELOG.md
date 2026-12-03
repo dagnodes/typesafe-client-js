@@ -5,7 +5,7 @@ Compiled to plain ESM with no runtime dependencies.
 Not affiliated with TypeSafe and not its official SDK.  
 MIT licensed.
 
-Source, issues and releases: https://github.com/dag-node/typesafe-client-js
+Source, issues and releases: https://github.com/dagnodes/typesafe-client-js
 
 ## [0.1.2] — 2026-09-23
 
