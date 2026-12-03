@@ -9,7 +9,7 @@
 // Types only, erased on emit. `makeNoulQuestion` and `makeChoiceQuestion` build the provider's own two-field object literals here, so the
 // shipped JavaScript does not import the SDK; their return types bind them to the published declarations, so a
 // release that changes what a question carries fails the build. See transport.mts for the rest of the drift binding.
-import type { ChoiceQuestion as SdkChoiceQuestion, EntryType, NoulQuestion as SdkNoulQuestion, SystemOneRequestPayload } from "@typesafe-ai/sdk";
+import type { ChoiceQuestion as SdkChoiceQuestion, NoulQuestion as SdkNoulQuestion, SystemOneRequest } from "@typesafe-ai/sdk";
 import { truncateText } from "./core.mjs";
 
 export const TEMPLATE_VERSION = 2;
@@ -35,7 +35,7 @@ export type AnswerKind = "noul" | "choice";
 /** A choice template's options: each label mapped to the description that selects it. */
 export type ChoiceOptions = Readonly<Record<string, string>>;
 /** One request as a template builds it; the transport adds the model the configuration pins. */
-export type ChunkRequest = Omit<SystemOneRequestPayload, "model">;
+export type ChunkRequest = Omit<SystemOneRequest, "model">;
 
 export type NoulQuestion = SdkNoulQuestion;
 export type ChoiceQuestion = SdkChoiceQuestion;
@@ -69,7 +69,7 @@ interface TemplateBase<TQuestion, TAnswer, TParams> {
     readonly kind: TAnswer extends NoulAnswer ? "noul" : "choice";
     readonly options: ChoiceOptions | null;
     /** The `state` the request carries, in the provider's own JSON-value vocabulary. */
-    buildState(items: readonly Item[], params: TParams): EntryType;
+    buildState(items: readonly Item[], params: TParams): SystemOneRequest["state"];
     buildQuestion(item: Item): TQuestion;
     keep(answer: TAnswer, params: TParams): boolean;
     /** The band of P(true) reported as uncertain, for a noul template. */

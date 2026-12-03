@@ -24,8 +24,8 @@
     "test": "bash tests/unit.sh"
   },
   "devDependencies": {
-    "@types/node": "22.20.4",
-    "@typesafe-ai/sdk": "^0.6.0",
+    "@types/node": "22.20.7",
+    "@typesafe-ai/sdk": "^0.7.0",
     "typescript": "7.0.2"
   }
 }
